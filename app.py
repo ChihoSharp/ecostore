@@ -10,7 +10,7 @@ app = Flask(__name__)
 app.secret_key = os.environ.get("FLASK_SECRET_KEY", "eco-workshop-secret-key")
 
 # Admin password configured via Cloud Run environment variable
-ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "admin123")
+ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "admin369")
 
 # Initialize Google Cloud clients
 db = firestore.Client()

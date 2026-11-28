@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>EcoStore | Sustainable Goods</title>
+  <title>ecostore | creathive heatlh craft sessions</title>
   <style>
     body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px; }
     .container { max-width: 1100px; margin: 0 auto; }
@@ -30,7 +30,7 @@
 <body>
 <div class="container">
   <header>
-    <h1>🌿 EcoStore</h1>
+    <h1>Ecostore Creative Health Craft Workshops</h1>
 
     <!-- Admin Login / Logout Toggle -->
     <div>
@@ -59,9 +59,9 @@
     <input type="text" name="q" placeholder="Search eco products..." value="{{ q }}">
     <select name="cat">
       <option value="">All Categories</option>
-      <option value="Home" {% if cat == 'Home' %}selected{% endif %}>Home & Kitchen</option>
-      <option value="Personal Care" {% if cat == 'Personal Care' %}selected{% endif %}>Personal Care</option>
-      <option value="Reusable" {% if cat == 'Reusable' %}selected{% endif %}>Reusable Bags & Bottles</option>
+      <option value="Sustainable" {% if cat == 'Sustainable' %}selected{% endif %}>Sustainable</option>
+      <option value="Origami" {% if cat == 'Origami' %}selected{% endif %}>Origami</option>
+      <option value="Beads Making" {% if cat == 'Beads making' %}selected{% endif %}>Beads Making</option>
     </select>
     <button type="submit">Filter</button>
     <a href="/" style="padding: 9px; color: #64748b; text-decoration: none;">Reset</a>
@@ -87,6 +87,16 @@
             <summary style="cursor: pointer; font-size: 13px; color: #0284c7; font-weight: 600;">Edit Details</summary>
             <form method="POST" action="/admin/edit/{{ p.id }}" style="margin-top: 6px;">
               <input type="number" step="0.01" name="price" value="{{ item_price }}" required>
+
+              <!-- Preset Description Dropdown -->
+              <select onchange="if(this.value) this.nextElementSibling.value = this.value;">
+                <option value="">-- Choose a description template --</option>
+                <option value="Mindful creative health craft session using 100% sustainable materials.">Sustainable Craft Session</option>
+                <option value="Relaxing origami workshop designed to boost focus and well-being.">Origami Mindfulness Workshop</option>
+                <option value="Eco-friendly beads making session for stress relief and creativity.">Beads Making Session</option>
+                <option value="Handcrafted eco-conscious kit with step-by-step wellness guide.">Eco Wellness Craft Kit</option>
+              </select>
+
               <input type="text" name="desc" value="{{ p.desc | default('', true) }}" required>
               <button type="submit" style="width: 100%; background: #0284c7; padding: 6px;">Save Changes</button>
             </form>
@@ -124,9 +134,9 @@
     <form class="admin-form" method="POST" action="/admin/add" enctype="multipart/form-data">
       <input type="text" name="name" placeholder="Product Name (e.g. Bamboo Brush)" required>
       <select name="category" required>
-        <option value="Home">Home & Kitchen</option>
-        <option value="Personal Care">Personal Care</option>
-        <option value="Reusable">Reusable Bags & Bottles</option>
+        <option value="Sustainable">Sustainable</option>
+        <option value="Origami">Origami</option>
+        <option value="Beads Making">Beads Making</option>
       </select>
       <input type="number" step="0.01" name="price" placeholder="Price ($)" required>
       <input type="text" name="desc" placeholder="Short eco description" required>
